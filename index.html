@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Tax Invoice Generator</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/invoice.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+  <!-- Top App Navigation & Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-icon">₹</div>
+        <div>
+          <h1 class="brand-title">GST Tax Invoice Generator</h1>
+          <p class="brand-subtitle">Professional Tally-Standard GST Invoicing</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- View Switcher -->
+        <div class="view-tabs">
+          <button id="tab-form-btn" class="tab-btn active" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            Invoice Entry Form
+          </button>
+          <button id="tab-preview-btn" class="tab-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Invoice Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: INVOICE ENTRY DASHBOARD -->
+  <main id="view-form" class="dashboard-container">
+    <form id="invoice-form" autocomplete="off" novalidate>
+
+      <!-- SECTION 1: SELLER / COMPANY DETAILS -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🏢 Section 1: Seller / Company Details</span>
+            <span class="section-badge">Your Company</span>
+          </div>
+          <div class="header-tools">
+            <button id="btn-save-seller" class="btn btn-secondary btn-sm" type="button" title="Save these company details in browser memory">
+              💾 Save Company to LocalStorage
+            </button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="grid-cols-3">
+            <div class="form-group span-2">
+              <label class="form-label" for="seller-name">Company Name <span class="req">*</span></label>
+              <input type="text" id="seller-name" class="form-control" placeholder="Company Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-pan">PAN Number <span class="req">*</span></label>
+              <input type="text" id="seller-pan" class="form-control" placeholder="PAN Number" maxlength="10">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="seller-address1">Address Line 1</label>
+              <input type="text" id="seller-address1" class="form-control" placeholder="Address Line 1">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-address2">Address Line 2</label>
+              <input type="text" id="seller-address2" class="form-control" placeholder="Address Line 2">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-city">City</label>
+              <input type="text" id="seller-city" class="form-control" placeholder="City">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="seller-taluka">Taluka / Sub-district</label>
+              <input type="text" id="seller-taluka" class="form-control" placeholder="Taluka / Sub-district">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-district">District</label>
+              <input type="text" id="seller-district" class="form-control" placeholder="District">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-pincode">PIN Code</label>
+              <input type="text" id="seller-pincode" class="form-control" placeholder="PIN Code" maxlength="6">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="seller-state">State Name <span class="req">*</span></label>
+              <input type="text" id="seller-state" class="form-control" placeholder="State Name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-state-code">State Code <span class="req">*</span></label>
+              <input type="text" id="seller-state-code" class="form-control" placeholder="State Code">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="seller-gstin">GSTIN / UIN <span class="req">*</span></label>
+              <input type="text" id="seller-gstin" class="form-control" placeholder="GSTIN / UIN" maxlength="15">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="seller-udyam">UDYAM Number</label>
+              <input type="text" id="seller-udyam" class="form-control" placeholder="UDYAM Number">
+            </div>
+            <div class="form-group span-2">
+              <label class="form-label" for="seller-email">Email Address</label>
+              <input type="email" id="seller-email" class="form-control" placeholder="Email Address">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTIONS 2 & 3: CONSIGNEE & BUYER -->
+      <div class="grid-cols-2">
+
+        <!-- SECTION 2: CONSIGNEE (SHIP TO) -->
+        <section class="form-section">
+          <div class="section-header">
+            <div class="section-title">
+              <span>📍 Section 2: Consignee (Ship To)</span>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="form-group">
+              <label class="form-label" for="consignee-name">Customer / Company Name <span class="req">*</span></label>
+              <input type="text" id="consignee-name" class="form-control" placeholder="Customer / Company Name" required>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="consignee-address1">Address Line 1</label>
+                <input type="text" id="consignee-address1" class="form-control" placeholder="Address Line 1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="consignee-address2">Address Line 2</label>
+                <input type="text" id="consignee-address2" class="form-control" placeholder="Address Line 2">
+              </div>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="consignee-city">City</label>
+                <input type="text" id="consignee-city" class="form-control" placeholder="City">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="consignee-district">District</label>
+                <input type="text" id="consignee-district" class="form-control" placeholder="District">
+              </div>
+            </div>
+            <div class="grid-cols-3">
+              <div class="form-group">
+                <label class="form-label" for="consignee-state">State Name</label>
+                <input type="text" id="consignee-state" class="form-control" placeholder="State Name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="consignee-state-code">State Code</label>
+                <input type="text" id="consignee-state-code" class="form-control" placeholder="State Code">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="consignee-pincode">PIN Code</label>
+                <input type="text" id="consignee-pincode" class="form-control" placeholder="PIN Code">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="consignee-gstin">GSTIN / UIN</label>
+              <input type="text" id="consignee-gstin" class="form-control" placeholder="GSTIN / UIN" maxlength="15">
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: BUYER (BILL TO) -->
+        <section class="form-section">
+          <div class="section-header">
+            <div class="section-title">
+              <span>💳 Section 3: Buyer (Bill To)</span>
+            </div>
+            <label class="checkbox-label" title="Copy Consignee details into Buyer details">
+              <input type="checkbox" id="chk-same-as-consignee" checked>
+              <span>Same as Consignee</span>
+            </label>
+          </div>
+          <div class="section-body">
+            <div class="form-group">
+              <label class="form-label" for="buyer-name">Customer / Company Name <span class="req">*</span></label>
+              <input type="text" id="buyer-name" class="form-control" placeholder="Customer / Company Name" required>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="buyer-address1">Address Line 1</label>
+                <input type="text" id="buyer-address1" class="form-control" placeholder="Address Line 1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="buyer-address2">Address Line 2</label>
+                <input type="text" id="buyer-address2" class="form-control" placeholder="Address Line 2">
+              </div>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="buyer-city">City</label>
+                <input type="text" id="buyer-city" class="form-control" placeholder="City">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="buyer-district">District</label>
+                <input type="text" id="buyer-district" class="form-control" placeholder="District">
+              </div>
+            </div>
+            <div class="grid-cols-3">
+              <div class="form-group">
+                <label class="form-label" for="buyer-state">State Name</label>
+                <input type="text" id="buyer-state" class="form-control" placeholder="State Name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="buyer-state-code">State Code</label>
+                <input type="text" id="buyer-state-code" class="form-control" placeholder="State Code">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="buyer-pincode">PIN Code</label>
+                <input type="text" id="buyer-pincode" class="form-control" placeholder="PIN Code">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="buyer-gstin">GSTIN / UIN</label>
+              <input type="text" id="buyer-gstin" class="form-control" placeholder="GSTIN / UIN" maxlength="15">
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SECTION 4: INVOICE INFORMATION -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📄 Section 4: Invoice Information</span>
+            <span class="section-badge">Metadata & Dispatch</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="grid-cols-4">
+            <div class="form-group">
+              <label class="form-label" for="invoice-no">Invoice No. <span class="req">*</span></label>
+              <input type="text" id="invoice-no" class="form-control" placeholder="Invoice Number" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="invoice-date">Invoice Date <span class="req">*</span></label>
+              <input type="date" id="invoice-date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="delivery-note">Delivery Note</label>
+              <input type="text" id="delivery-note" class="form-control" placeholder="Delivery Note">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="payment-terms">Mode / Terms of Payment</label>
+              <input type="text" id="payment-terms" class="form-control" placeholder="Mode / Terms of Payment">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ref-no-date">Reference No. & Date</label>
+              <input type="text" id="ref-no-date" class="form-control" placeholder="Reference No. & Date">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="other-refs">Other References</label>
+              <input type="text" id="other-refs" class="form-control" placeholder="Other References">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="buyer-order-no">Buyer's Order No.</label>
+              <input type="text" id="buyer-order-no" class="form-control" placeholder="Order No.">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="buyer-order-date">Order Date</label>
+              <input type="date" id="buyer-order-date" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="dispatch-doc-no">Dispatch Document No.</label>
+              <input type="text" id="dispatch-doc-no" class="form-control" placeholder="Dispatch Doc No.">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="delivery-note-date">Delivery Note Date</label>
+              <input type="date" id="delivery-note-date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dispatched-through">Dispatched Through</label>
+              <input type="text" id="dispatched-through" class="form-control" placeholder="Dispatched Through">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="destination">Destination</label>
+              <input type="text" id="destination" class="form-control" placeholder="Destination">
+            </div>
+
+            <div class="form-group span-full">
+              <label class="form-label" for="terms-of-delivery">Terms of Delivery</label>
+              <textarea id="terms-of-delivery" class="form-control" rows="2" placeholder="Terms of Delivery"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: ITEM DETAILS -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📦 Section 5: Item Details</span>
+            <span class="section-badge" id="item-count-badge">0 Items</span>
+          </div>
+          <button id="btn-add-item" class="btn btn-primary btn-sm" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Item Row
+          </button>
+        </div>
+        <div class="section-body">
+          <div class="items-table-wrapper">
+            <table class="entry-items-table" id="items-entry-table">
+              <thead>
+                <tr>
+                  <th style="width: 40px; text-align: center;">#</th>
+                  <th style="min-width: 240px;">Description of Goods <span class="req">*</span></th>
+                  <th style="width: 110px;">HSN / SAC</th>
+                  <th style="width: 110px;">Quantity <span class="req">*</span></th>
+                  <th style="width: 90px;">Unit</th>
+                  <th style="width: 120px;">Rate (₹) <span class="req">*</span></th>
+                  <th style="width: 80px;">Per</th>
+                  <th style="width: 130px; text-align: right;">Amount (₹)</th>
+                  <th style="width: 50px; text-align: center;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody">
+                <!-- Dynamically Rendered Rows -->
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button id="btn-add-item-bottom" class="btn btn-secondary btn-sm" type="button">
+              + Add Another Item
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTIONS 6 & 7: BILL DETAILS & GST TAX CALCULATIONS -->
+      <div class="grid-cols-2">
+
+        <!-- SECTION 6: BILL DETAILS -->
+        <section class="form-section">
+          <div class="section-header">
+            <div class="section-title">
+              <span>🧾 Section 6: Bill Details</span>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="bill-ref-type">Ref Type</label>
+                <select id="bill-ref-type" class="form-control">
+                  <option value="New Ref" selected>New Ref</option>
+                  <option value="Agst Ref">Agst Ref</option>
+                  <option value="Advance">Advance</option>
+                  <option value="On Account">On Account</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bill-ref-no">Reference No.</label>
+                <input type="text" id="bill-ref-no" class="form-control" placeholder="Reference Number">
+              </div>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="bill-amount">Bill Amount (₹)</label>
+                <input type="text" id="bill-amount" class="form-control" placeholder="Auto calculated" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bill-type">Dr / Cr</label>
+                <select id="bill-type" class="form-control">
+                  <option value="Dr" selected>Dr (Debit)</option>
+                  <option value="Cr">Cr (Credit)</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-hint">Bill details appear automatically in the item summary area matching the Tally standard layout.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 7: GST & TAX CALCULATIONS -->
+        <section class="form-section">
+          <div class="section-header">
+            <div class="section-title">
+              <span>📊 Section 7: GST & Tax Calculations</span>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="tax-type">Transaction Type <span class="req">*</span></label>
+                <select id="tax-type" class="form-control">
+                  <option value="intra" selected>Intra-State (CGST + SGST)</option>
+                  <option value="inter">Inter-State (IGST)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tax-rate-preset">GST Tax Rate <span class="req">*</span></label>
+                <select id="tax-rate-preset" class="form-control">
+                  <option value="5" selected>5% (CGST 2.5% + SGST 2.5%)</option>
+                  <option value="12">12% (CGST 6% + SGST 6%)</option>
+                  <option value="18">18% (CGST 9% + SGST 9%)</option>
+                  <option value="28">28% (CGST 14% + SGST 14%)</option>
+                  <option value="0">0% (Nil / Exempted)</option>
+                  <option value="custom">Custom Rate...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-cols-2" id="custom-rate-wrapper" style="display: none;">
+              <div class="form-group">
+                <label class="form-label" for="custom-tax-rate">Custom GST %</label>
+                <input type="number" id="custom-tax-rate" class="form-control" placeholder="e.g. 5.0" step="0.01" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label" title="Automatically round off final total to nearest rupee">
+                <input type="checkbox" id="chk-auto-roundoff" checked>
+                <span>Automatic Round Off to Nearest Rupee</span>
+              </label>
+            </div>
+
+            <!-- Form Summary Preview -->
+            <div class="form-summary-card">
+              <div class="summary-row">
+                <span>Total Taxable Value:</span>
+                <span id="summary-taxable-val" class="font-bold">₹ 0.00</span>
+              </div>
+              <div class="summary-row" id="summary-cgst-row">
+                <span id="summary-cgst-label">CGST (2.5%):</span>
+                <span id="summary-cgst-val">₹ 0.00</span>
+              </div>
+              <div class="summary-row" id="summary-sgst-row">
+                <span id="summary-sgst-label">SGST (2.5%):</span>
+                <span id="summary-sgst-val">₹ 0.00</span>
+              </div>
+              <div class="summary-row" id="summary-igst-row" style="display: none;">
+                <span id="summary-igst-label">IGST (5%):</span>
+                <span id="summary-igst-val">₹ 0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Round Off:</span>
+                <span id="summary-roundoff-val">₹ 0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Final Invoice Total:</span>
+                <span id="summary-final-total">₹ 0.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SECTION 8: AMOUNT IN WORDS -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🗣️ Section 8: Amount in Words</span>
+            <span class="section-badge">Indian Numbering System</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="amount-words-banner">
+            <span class="label">Amount Chargeable (in words)</span>
+            <span class="value" id="words-preview-total">INR Zero Only</span>
+          </div>
+          <div class="amount-words-banner" style="margin-top: 10px; background: #fdf4ff; border-left-color: #a855f7;">
+            <span class="label" style="color: #9333ea;">Tax Amount (in words)</span>
+            <span class="value" style="color: #6b21a8;" id="words-preview-tax">INR Zero Only</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: DECLARATION & SIGNATURE -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span>✍️ Section 9: Declaration & Signature</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="grid-cols-2">
+            <div class="form-group">
+              <label class="form-label" for="declaration-text">Declaration Statement</label>
+              <textarea id="declaration-text" class="form-control" rows="3">We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</textarea>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label" for="signatory-label">Signatory Title</label>
+                <input type="text" id="signatory-label" class="form-control" value="Authorised Signatory">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Signatory For</label>
+                <input type="text" id="signatory-company-display" class="form-control" readonly placeholder="Auto from Company Name">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Sticky Action Bar -->
+      <div class="bottom-action-bar">
+        <button id="btn-reset-form" class="btn btn-secondary" type="button">
+          🔄 Reset Form
+        </button>
+        <button id="btn-generate-invoice" class="btn btn-primary btn-lg" type="submit">
+          🚀 Generate & Preview Invoice
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+
+  <!-- VIEW 2: INVOICE PREVIEW & ACTIONS -->
+  <section id="view-preview" class="hidden">
+
+    <!-- Preview Toolbar -->
+    <div class="invoice-toolbar no-print">
+      <div class="toolbar-group">
+        <button id="btn-back-to-form" class="btn btn-secondary" type="button">
+          ← Edit Invoice Form
+        </button>
+        <button id="btn-print-invoice" class="btn btn-primary" type="button">
+          🖨️ Print Invoice
+        </button>
+        <button id="btn-download-pdf" class="btn btn-success" type="button" title="Save as PDF via browser print">
+          📥 Download PDF
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="zoom-indicator" id="zoom-label">100%</span>
+        <button id="btn-zoom-out" class="btn btn-secondary btn-sm" type="button" title="Zoom out preview">-</button>
+        <button id="btn-zoom-fit" class="btn btn-secondary btn-sm" type="button" title="Fit to Screen width">Fit</button>
+        <button id="btn-zoom-in" class="btn btn-secondary btn-sm" type="button" title="Zoom in preview">+</button>
+      </div>
+    </div>
+
+    <!-- The Exact A4 Invoice Sheet Container -->
+    <div class="invoice-sheet-wrapper" id="invoice-wrapper">
+      <div class="invoice-sheet" id="invoice-sheet">
+
+        <!-- Top Title -->
+        <div class="inv-top-title">Tax Invoice</div>
+
+        <!-- Main Outer Box -->
+        <div class="inv-main-box">
+
+          <!-- Top Grid: Left (Seller & Parties) | Right (Metadata Table) -->
+          <div class="inv-top-grid">
+
+            <!-- Left Column: Seller Details, Consignee, Buyer -->
+            <div class="inv-seller-buyer-col">
+
+              <!-- Seller / Company -->
+              <div class="inv-seller-box">
+                <div class="inv-company-name" id="inv-seller-name">&nbsp;</div>
+                <div class="inv-line" id="inv-seller-addr1">&nbsp;</div>
+                <div class="inv-line" id="inv-seller-city">&nbsp;</div>
+                <div class="inv-line" id="inv-seller-dist">&nbsp;</div>
+                <div class="inv-line" id="inv-seller-udyam-row" style="display: none;">UDYAM : <span id="inv-seller-udyam"></span></div>
+                <div class="inv-line">GSTIN/UIN: <span id="inv-seller-gstin"></span></div>
+                <div class="inv-line">State Name : <span id="inv-seller-state"></span><span id="inv-seller-code-span">, Code : <span id="inv-seller-state-code"></span></span></div>
+                <div class="inv-line" id="inv-seller-email-row" style="display: none;">E-Mail : <span id="inv-seller-email"></span></div>
+              </div>
+
+              <!-- Consignee (Ship To) -->
+              <div class="inv-party-box">
+                <div class="inv-party-label">Consignee (Ship to)</div>
+                <div class="inv-party-name" id="inv-consignee-name">&nbsp;</div>
+                <div class="inv-line" id="inv-consignee-addr1">&nbsp;</div>
+                <div class="inv-line" id="inv-consignee-addr2">&nbsp;</div>
+                <div class="inv-line" id="inv-consignee-city">&nbsp;</div>
+                <div class="inv-line" id="inv-consignee-dist">&nbsp;</div>
+                <div class="inv-flex-detail">
+                  <span class="inv-flex-key">GSTIN/UIN</span>
+                  <span class="inv-flex-sep">:</span>
+                  <span class="inv-flex-val" id="inv-consignee-gstin"></span>
+                </div>
+                <div class="inv-flex-detail">
+                  <span class="inv-flex-key">State Name</span>
+                  <span class="inv-flex-sep">:</span>
+                  <span class="inv-flex-val"><span id="inv-consignee-state"></span><span id="inv-consignee-code-span">, Code : <span id="inv-consignee-state-code"></span></span></span>
+                </div>
+              </div>
+
+              <!-- Buyer (Bill To) -->
+              <div class="inv-party-box">
+                <div class="inv-party-label">Buyer (Bill to)</div>
+                <div class="inv-party-name" id="inv-buyer-name">&nbsp;</div>
+                <div class="inv-line" id="inv-buyer-addr1">&nbsp;</div>
+                <div class="inv-line" id="inv-buyer-addr2">&nbsp;</div>
+                <div class="inv-line" id="inv-buyer-city">&nbsp;</div>
+                <div class="inv-line" id="inv-buyer-dist">&nbsp;</div>
+                <div class="inv-flex-detail">
+                  <span class="inv-flex-key">GSTIN/UIN</span>
+                  <span class="inv-flex-sep">:</span>
+                  <span class="inv-flex-val" id="inv-buyer-gstin"></span>
+                </div>
+                <div class="inv-flex-detail">
+                  <span class="inv-flex-key">State Name</span>
+                  <span class="inv-flex-sep">:</span>
+                  <span class="inv-flex-val"><span id="inv-buyer-state"></span><span id="inv-buyer-code-span">, Code : <span id="inv-buyer-state-code"></span></span></span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column: 7-Row Metadata Table -->
+            <div class="inv-meta-col">
+              <table class="inv-meta-table">
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="inv-meta-label">Invoice No.</span>
+                      <span class="inv-meta-val" id="inv-meta-no">&nbsp;</span>
+                    </td>
+                    <td>
+                      <span class="inv-meta-label">Dated</span>
+                      <span class="inv-meta-val" id="inv-meta-date">&nbsp;</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="inv-meta-label">Delivery Note</span>
+                      <span class="inv-meta-val" id="inv-meta-delnote">&nbsp;</span>
+                    </td>
+                    <td>
+                      <span class="inv-meta-label">Mode/Terms of Payment</span>
+                      <span class="inv-meta-val" id="inv-meta-payterms">&nbsp;</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="inv-meta-label">Reference No. & Date.</span>
+                      <span class="inv-meta-val" id="inv-meta-ref">&nbsp;</span>
+                    </td>
+                    <td>
+                      <span class="inv-meta-label">Other References</span>
+                      <span class="inv-meta-val" id="inv-meta-otherref">&nbsp;</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="inv-meta-label">Buyer's Order No.</span>
+                      <span class="inv-meta-val" id="inv-meta-orderno">&nbsp;</span>
+                    </td>
+                    <td>
+                      <span class="inv-meta-label">Dated</span>
+                      <span class="inv-meta-val" id="inv-meta-orderdate">&nbsp;</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="inv-meta-label">Dispatch Doc No.</span>
+                      <span class="inv-meta-val" id="inv-meta-dispatchdoc">&nbsp;</span>
+                    </td>
+                    <td>
+                      <span class="inv-meta-label">Delivery Note Date</span>
+                      <span class="inv-meta-val" id="inv-meta-notedate">&nbsp;</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="inv-meta-label">Dispatched through</span>
+                      <span class="inv-meta-val" id="inv-meta-dispatchthrough">&nbsp;</span>
+                    </td>
+                    <td>
+                      <span class="inv-meta-label">Destination</span>
+                      <span class="inv-meta-val" id="inv-meta-destination">&nbsp;</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="inv-terms-delivery-cell">
+                      <span class="inv-meta-label">Terms of Delivery</span>
+                      <span class="inv-meta-val" id="inv-meta-terms">&nbsp;</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <!-- Items Table (7 Columns) -->
+          <table class="inv-items-table">
+            <thead>
+              <tr>
+                <th class="inv-col-sl">Sl<br>No.</th>
+                <th class="inv-col-desc">Description of Goods</th>
+                <th class="inv-col-hsn">HSN/SAC</th>
+                <th class="inv-col-qty">Quantity</th>
+                <th class="inv-col-rate">Rate</th>
+                <th class="inv-col-per">per</th>
+                <th class="inv-col-amt">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="inv-items-render-tbody">
+              <!-- Rendered items, taxes, bill details go here -->
+            </tbody>
+            <tfoot>
+              <tr class="inv-total-row">
+                <td colspan="3" class="inv-total-label">Total</td>
+                <td class="inv-col-qty" id="inv-total-qty"></td>
+                <td class="inv-col-rate"></td>
+                <td class="inv-col-per"></td>
+                <td class="inv-col-amt" id="inv-total-amount">₹ 0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <!-- Amount Chargeable (in words) -->
+          <div class="inv-words-box">
+            <div class="inv-words-header">
+              <span>Amount Chargeable (in words)</span>
+              <span>E. & O.E</span>
+            </div>
+            <div class="inv-words-val" id="inv-words-total">INR Zero Only</div>
+          </div>
+
+          <!-- Tax Summary Table (HSN Table) -->
+          <table class="inv-hsn-table" id="inv-hsn-table">
+            <thead id="inv-hsn-thead">
+              <!-- Dynamic HSN Head based on Intra or Inter state -->
+            </thead>
+            <tbody id="inv-hsn-tbody">
+              <!-- Dynamic HSN Rows -->
+            </tbody>
+            <tfoot id="inv-hsn-tfoot">
+              <!-- Dynamic HSN Foot -->
+            </tfoot>
+          </table>
+
+          <!-- Tax in Words & Company PAN -->
+          <div class="inv-tax-words-box">
+            <div class="inv-tax-words-row">
+              <span class="inv-tax-words-key">Tax Amount (in words) :</span>
+              <span class="inv-tax-words-val" id="inv-words-tax">INR Zero Only</span>
+            </div>
+            <div class="inv-pan-row">
+              <span class="inv-pan-key">Company's PAN</span>
+              <span style="margin: 0 4px;">:</span>
+              <span class="inv-pan-val" id="inv-pan-val"></span>
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Declaration & Authorised Signatory -->
+          <div class="inv-bottom-grid">
+            <div class="inv-declaration-box">
+              <div class="inv-declaration-title">Declaration</div>
+              <div class="inv-declaration-text" id="inv-declaration-display">
+                We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.
+              </div>
+            </div>
+            <div class="inv-sign-area-right">
+              <div class="inv-stamp-box"></div>
+              <div class="inv-signatory-box">
+                <div class="inv-company-sign-title">for <span id="inv-sign-company"></span></div>
+                <div class="inv-signature-spacer"></div>
+                <div class="inv-signatory-label" id="inv-sign-label">Authorised Signatory</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Computer Generated Footer -->
+        <div class="inv-footer-note">This is a Computer Generated Invoice</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Script Files -->
+  <script src="js/numberToWords.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/sampleData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

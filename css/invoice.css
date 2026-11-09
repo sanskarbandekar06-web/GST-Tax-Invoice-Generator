@@ -1,0 +1,469 @@
+/* ==========================================================================
+   TALLY-STYLE GST TAX INVOICE STYLESHEET
+   Accurately replicates the provided reference invoice
+   ========================================================================== */
+
+:root {
+  --invoice-border-color: #000000;
+  --invoice-text-color: #000000;
+  --invoice-font: Arial, "Helvetica Neue", Helvetica, "Segoe UI", sans-serif;
+}
+
+/* Outer Invoice Sheet (A4 Proportion) */
+.invoice-sheet-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  background-color: #525659;
+  min-height: calc(100vh - 70px);
+  overflow-x: auto;
+}
+
+.invoice-sheet {
+  background: #ffffff;
+  color: var(--invoice-text-color);
+  font-family: var(--invoice-font);
+  font-size: 11px;
+  line-height: 1.25;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 10mm 12mm;
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Top Title */
+.inv-top-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+/* Main Outer Border Box */
+.inv-main-box {
+  border: 1px solid var(--invoice-border-color);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Generic Border Helpers */
+.inv-b-bottom { border-bottom: 1px solid var(--invoice-border-color); }
+.inv-b-top { border-top: 1px solid var(--invoice-border-color); }
+.inv-b-right { border-right: 1px solid var(--invoice-border-color); }
+.inv-b-left { border-left: 1px solid var(--invoice-border-color); }
+
+/* Top Section: Split 50% / 50% */
+.inv-top-grid {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid var(--invoice-border-color);
+}
+
+.inv-seller-buyer-col {
+  width: 50%;
+  border-right: 1px solid var(--invoice-border-color);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-meta-col {
+  width: 50%;
+  box-sizing: border-box;
+}
+
+/* Seller details box */
+.inv-seller-box {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--invoice-border-color);
+}
+
+.inv-company-name {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.inv-line {
+  margin: 1px 0;
+  white-space: pre-wrap;
+}
+
+.inv-seller-extra {
+  margin-top: 2px;
+}
+
+/* Consignee / Buyer boxes */
+.inv-party-box {
+  padding: 5px 6px;
+  box-sizing: border-box;
+}
+
+.inv-party-box:not(:last-child) {
+  border-bottom: 1px solid var(--invoice-border-color);
+}
+
+.inv-party-label {
+  font-size: 10.5px;
+  margin-bottom: 2px;
+}
+
+.inv-party-name {
+  font-size: 12.5px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.inv-flex-detail {
+  display: flex;
+  margin: 1px 0;
+}
+
+.inv-flex-key {
+  min-width: 80px;
+}
+
+.inv-flex-sep {
+  margin: 0 4px;
+}
+
+.inv-flex-val {
+  font-weight: normal;
+}
+
+/* Invoice Metadata 7-row Table */
+.inv-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  height: 100%;
+}
+
+.inv-meta-table td {
+  border-bottom: 1px solid var(--invoice-border-color);
+  padding: 3px 6px;
+  vertical-align: top;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.inv-meta-table tr td:first-child {
+  width: 50%;
+  border-right: 1px solid var(--invoice-border-color);
+}
+
+.inv-meta-table tr td:last-child {
+  width: 50%;
+}
+
+.inv-meta-label {
+  font-size: 9.5px;
+  color: #111;
+  display: block;
+}
+
+.inv-meta-val {
+  font-weight: bold;
+  font-size: 11.5px;
+  display: block;
+  min-height: 14px;
+}
+
+.inv-terms-delivery-cell {
+  height: 60px;
+  vertical-align: top;
+}
+
+/* ==========================================================================
+   ITEMS TABLE (7 COLUMNS)
+   ========================================================================== */
+.inv-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.inv-items-table th,
+.inv-items-table td {
+  border-right: 1px solid var(--invoice-border-color);
+  padding: 3px 5px;
+  font-size: 10.5px;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.inv-items-table th:last-child,
+.inv-items-table td:last-child {
+  border-right: none;
+}
+
+/* Header Columns Proportions */
+.inv-col-sl { width: 5%; text-align: center; }
+.inv-col-desc { width: 44%; text-align: left; }
+.inv-col-hsn { width: 11%; text-align: center; }
+.inv-col-qty { width: 13%; text-align: right; }
+.inv-col-rate { width: 10%; text-align: right; }
+.inv-col-per { width: 5%; text-align: center; }
+.inv-col-amt { width: 12%; text-align: right; }
+
+.inv-items-table thead,
+.inv-items-table thead tr {
+  border-bottom: 1px solid var(--invoice-border-color) !important;
+}
+
+.inv-items-table thead th {
+  border-bottom: 1px solid var(--invoice-border-color) !important;
+  font-weight: normal;
+  font-size: 10.5px;
+  padding: 4px 4px;
+}
+
+/* Continuous horizontal line immediately below column headings & directly above first item row */
+.inv-items-table tbody tr:first-child td,
+.inv-items-table tbody tr.item-row:first-child td,
+.inv-items-table tbody tr.inv-items-spacer-row:first-child td {
+  border-top: 1px solid var(--invoice-border-color) !important;
+}
+
+.inv-items-table tbody tr.item-row td {
+  border-bottom: none;
+  padding: 2px 5px;
+}
+
+.inv-item-name {
+  font-weight: bold;
+}
+
+/* Spacer rows so the table expands like the Tally format */
+.inv-items-spacer-row td {
+  height: 18px;
+  border-bottom: none;
+}
+
+/* Subtotal row inside Items table */
+.inv-subtotal-row td {
+  border-bottom: none;
+  padding-top: 4px;
+}
+
+.inv-subtotal-val {
+  border-top: 1px solid var(--invoice-border-color);
+  padding-top: 3px;
+  font-weight: normal;
+  text-align: right;
+}
+
+/* Tax rows inside items table */
+.inv-tax-row td {
+  border-bottom: none;
+  padding: 1px 5px;
+}
+
+.inv-tax-row .inv-tax-label {
+  text-align: right;
+  font-weight: bold;
+  font-style: italic;
+  padding-right: 8px;
+}
+
+/* Bill Details inside items table */
+.inv-bill-details-area {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.inv-bill-title {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.inv-bill-entry {
+  display: flex;
+  gap: 16px;
+  font-size: 10.5px;
+}
+
+.inv-bill-entry em {
+  font-style: italic;
+}
+
+/* Table Total Row */
+.inv-total-row td {
+  border-top: 1px solid var(--invoice-border-color) !important;
+  border-bottom: 1px solid var(--invoice-border-color) !important;
+  font-weight: bold;
+  padding: 3px 5px;
+}
+
+.inv-total-label {
+  text-align: right;
+  padding-right: 5px;
+}
+
+/* Amount Chargeable Section */
+.inv-words-box {
+  border-bottom: 1px solid var(--invoice-border-color);
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+
+.inv-words-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+.inv-words-val {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Tax Summary Table (HSN Table) */
+.inv-hsn-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.inv-hsn-table th,
+.inv-hsn-table td {
+  border-right: 1px solid var(--invoice-border-color);
+  border-bottom: 1px solid var(--invoice-border-color);
+  padding: 2.5px 5px;
+  font-size: 10px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.inv-hsn-table th:last-child,
+.inv-hsn-table td:last-child {
+  border-right: none;
+}
+
+.inv-hsn-table thead th {
+  font-weight: normal;
+  padding: 2px 4px;
+}
+
+.inv-hsn-table td.text-right,
+.inv-hsn-table th.text-right {
+  text-align: right;
+}
+
+.inv-hsn-table tr.total-tax-row td {
+  font-weight: bold;
+}
+
+/* Tax in Words & Company PAN */
+.inv-tax-words-box {
+  border-bottom: 1px solid var(--invoice-border-color);
+  padding: 4px 6px;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.inv-tax-words-row {
+  display: flex;
+  margin-bottom: 2px;
+}
+
+.inv-tax-words-key {
+  white-space: nowrap;
+}
+
+.inv-tax-words-val {
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.inv-pan-row {
+  display: flex;
+}
+
+.inv-pan-key {
+  min-width: 130px;
+}
+
+.inv-pan-val {
+  font-weight: bold;
+}
+
+/* Bottom: Declaration & Signatory */
+.inv-bottom-grid {
+  display: flex;
+  width: 100%;
+}
+
+.inv-declaration-box {
+  width: 50%;
+  border-right: 1px solid var(--invoice-border-color);
+  padding: 4px 6px;
+  box-sizing: border-box;
+  font-size: 10px;
+}
+
+.inv-declaration-title {
+  text-decoration: underline;
+  margin-bottom: 3px;
+}
+
+.inv-declaration-text {
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+
+.inv-sign-area-right {
+  width: 50%;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+
+.inv-stamp-box {
+  width: 130px;
+  height: 48px;
+  border: 1px solid var(--invoice-border-color);
+  margin-top: 2px;
+  margin-left: 2px;
+}
+
+.inv-signatory-box {
+  flex: 1;
+  padding: 0 4px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  min-height: 65px;
+}
+
+.inv-company-sign-title {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.inv-signature-spacer {
+  height: 45px;
+}
+
+.inv-signatory-label {
+  font-size: 10.5px;
+}
+
+/* Computer Generated Footer */
+.inv-footer-note {
+  text-align: center;
+  font-size: 10.5px;
+  margin-top: 5px;
+  color: #000;
+}
